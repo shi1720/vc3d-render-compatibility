@@ -37,3 +37,25 @@ A recipe uses the same case fields for `volume`, `mesh`, `crop`, `level`, `slice
 The [ScrollPrize/villa releases](https://github.com/ScrollPrize/villa/releases) include both VC3D builds. The pinned runs used Apple ARM64. Both release archives were checked against GitHub's published SHA-256 digests. Source coordinates, window hashes and per-candidate results appear under `verification/`.
 
 Data citation. Angelotti and colleagues, *Vesuvius Challenge — CT Scans of Herculaneum Papyri*, Vesuvius Challenge. CT data and the comparison image are attributed to that dataset under CC BY-NC 4.0. The software is MIT licensed. [Data citation and license](https://scrollprize.org/data#how-to-cite) · [PHerc0139 2.399 µm dataset](https://doi.org/10.15151/ESRF-DC-2488816678)
+
+## Run the released 9 µm ink model
+
+Use the `predict_ink.py` companion to turn a calibrated render into an ink TIFF. It accepts the same qualified calibration and recipe used by `render_for_ink.py`. It can also open a rendered Zarr directly with `--surface`. For inference, use the Villa model code at commit `adbc99a`, PyTorch and torchvision, and its model support libraries, including einops, timm, dynamic-network-architectures, fvcore and yacs. Install tifffile for TIFF output.
+
+```sh
+export PYTHONPATH="/path/to/villa/vesuvius/src${PYTHONPATH:+:$PYTHONPATH}"
+python predict_ink.py \
+  --calibration calibration-report.json --recipe example-data/new-render-recipe.json \
+  --checkpoint /path/to/hybrid_3d2d-seed42/step-020000.pth \
+  --direction forward --output w035-ink
+```
+
+Use `--direction both` when you need to compare the two depth orientations. The output includes the 8-bit prediction TIFFs and provenance recording the checkpoint hash and exact source depth layers. The inference uses the checkpoint's model architecture and robust intensity normalization with Hann-blended overlapping windows.
+
+### Model-output comparison
+
+On a 256 × 256 w035 crop at native 9.362 µm, the archived render matched 99.79% of 1,834,924 comparable CT samples. The current default matched 21.80%. Rescoring the published and rerendered inputs with the same released seed 42 checkpoint gave mean absolute TIFF differences of 0.09 for the calibrated render and 5.15 for the current default on the 8-bit score scale. The maximum score differences were 1 and 31. The calibration-to-inference command reproduced the independently run archived-render TIFF byte for byte.
+
+![Comparison of ink scores for the published, archived and current renders](verification/w035-ink-score-comparison.png)
+
+The published reference is a training crop. This comparison measures reproducibility of the model output. See [the measured values](verification/ink-replay.json), the [Vesuvius ink tutorial](https://scrollprize.org/tutorial5#ink-detection-at-9-µm-pretrained-cross-scroll-models) and the [data citation](https://scrollprize.org/data#how-to-cite).

@@ -1,0 +1,41 @@
+{
+  "record": "PHerc0139 w035 at 9.362 micrometers",
+  "crop_xywh": [
+    1792,
+    2048,
+    256,
+    256
+  ],
+  "compared_pixels": 65533,
+  "coverage_fraction": 0.9999542236328125,
+  "published_reference": {
+    "legacy": {
+      "surface": {
+        "samples": 1834924,
+        "exact_share": 0.9979230747431501,
+        "mean_abs_difference": 0.002076925256849875,
+        "maximum_absolute_difference": 1
+      },
+      "ink_map": {
+        "samples": 65533,
+        "exact_share": 0.9068103093098133,
+        "mean_abs_difference": 0.09318969069018662,
+        "maximum_absolute_difference": 1
+      }
+    },
+    "current": {
+      "surface": {
+        "samples": 1834924,
+        "exact_share": 0.21804390808556648,
+        "mean_abs_difference": 3.748783055864984,
+        "maximum_absolute_difference": 149
+      },
+      "ink_map": {
+        "samples": 65533,
+        "exact_share": 0.10396288892618986,
+        "mean_abs_difference": 5.146231669540537,
+        "maximum_absolute_difference": 31
+      }
+    }
+  }
+}
